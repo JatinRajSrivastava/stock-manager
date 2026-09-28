@@ -1,0 +1,245 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap');
+
+/* Reset & White/Pink Theme Variables */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Crisp White Background with Soft Pink Radial Glows */
+  --bg-gradient: radial-gradient(circle at 10% 20%, #fce7f3 0%, #ffffff 50%, #fbcfe8 100%);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(244, 114, 182, 0.35);
+  --input-bg: #ffffff;
+  
+  /* Text & Accent Tones */
+  --text-main: #831843;       /* Deep Rose/Magenta for high contrast on white */
+  --text-muted: #9d174d;      /* Slightly softer rose for secondary text */
+  
+  /* Pure Pink Accents */
+  --pink-primary: #ec4899;
+  --pink-dark: #be185d;
+  --pink-glow: rgba(236, 72, 153, 0.35);
+  
+  /* Badges & Action Buttons */
+  --danger-bg: rgba(244, 63, 94, 0.15);
+  --danger-border: rgba(244, 63, 94, 0.4);
+  --danger-text: #9f1239;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  padding: 3rem 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page Header with Pure Pink Gradient */
+h2 {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #be185d 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+h2::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 36px;
+  background: linear-gradient(180deg, #ec4899 0%, #be185d 100%);
+  border-radius: 99px;
+  box-shadow: 0 0 16px var(--pink-glow);
+}
+
+/* Glassmorphism Card Container */
+#stockForm {
+  display: flex;
+  gap: 1rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 1.75rem;
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.15),
+              0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+#stockForm input {
+  flex: 1;
+  min-width: 160px;
+  padding: 0.9rem 1.1rem;
+  background: var(--input-bg);
+  border: 1.5px solid rgba(244, 114, 182, 0.4);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-main);
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#stockForm input::placeholder {
+  color: #f472b6;
+  opacity: 0.8;
+}
+
+#stockForm input:focus {
+  border-color: var(--pink-primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px var(--pink-glow);
+}
+
+/* Pink Action Button */
+#stockForm button[type="submit"], 
+#stockForm button[py-click] {
+  background: linear-gradient(135deg, #f472b6 0%, #ec4899 50%, #be185d 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 20px var(--pink-glow);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stockForm button[type="submit"]:hover,
+#stockForm button[py-click]:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+  box-shadow: 0 8px 28px rgba(190, 24, 93, 0.4);
+}
+
+#stockForm button[type="submit"]:active,
+#stockForm button[py-click]:active {
+  transform: translateY(0);
+}
+
+/* Table Container */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.15),
+              0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+  padding: 1.2rem 1.4rem;
+  text-align: left;
+}
+
+th {
+  background: #fce7f3;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #be185d;
+  border-bottom: 1px solid var(--card-border);
+}
+
+td {
+  border-bottom: 1px solid rgba(244, 114, 182, 0.15);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: background-color 0.15s ease;
+}
+
+/* Numeric Columns Highlighted in Deep Pink */
+td:nth-child(3), td:nth-child(4) {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  color: #be185d;
+  font-weight: 700;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(252, 231, 243, 0.6);
+}
+
+/* Action Buttons */
+.action-btn {
+  border: 1px solid rgba(236, 72, 153, 0.4);
+  background: rgba(252, 231, 243, 0.8);
+  color: #be185d;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-right: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #ec4899;
+  border-color: #ec4899;
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--pink-glow);
+  transform: translateY(-1px);
+}
+
+/* Delete Button */
+.action-btn:last-child {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.action-btn:last-child:hover {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(225, 29, 72, 0.4);
+}
+
+/* Responsive View */
+@media (max-width: 640px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+  
+  #stockForm {
+    flex-direction: column;
+  }
+  
+  #stockForm input, 
+  #stockForm button {
+    width: 100%;
+  }
+}
