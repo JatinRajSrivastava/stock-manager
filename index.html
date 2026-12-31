@@ -1,60 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stock Manager</title>
-
-  <!-- External Stylesheet -->
-  <link rel="stylesheet" href="stockmanager.css">
-
-  <!-- PyScript Engine -->
-  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
-  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
-
-  <!-- Fallback Inline Styles (if CSS file is missing) -->
-  <style>
-    body { font-family: sans-serif; margin: 20px; }
-    form { margin-bottom: 20px; display: flex; gap: 10px; }
-    input { padding: 8px; }
-    button { padding: 8px 16px; cursor: pointer; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
-    th { background-color: #f4f4f4; }
-    .action-btn { padding: 4px 8px; margin-right: 4px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="habittracker.css">
 </head>
 <body>
 
-  <h2>Stock Manager</h2>
+    <header class="app-header">
+        <h1>Habit Tracker</h1>
+        <p>Build consistency, one day at a time.</p>
+    </header>
 
-  <!-- Input Form -->
-  <form id="stockForm" onsubmit="return false;">
-    <input type="text" id="productName" placeholder="Product Name" required>
-    <input type="number" id="productPrice" placeholder="Price ($)" step="0.01" required>
-    <input type="number" id="productQty" placeholder="Quantity" required>
-    
-    <!-- Bound directly to Python function -->
-    <button type="button" py-click="add_product">Add Product</button>
-  </form>
+    <!-- Main Grid Container (50/50 Split) -->
+    <main class="grid-container">
+        
+        <!-- Left Side: Add Habit Section -->
+        <section class="card left-card">
+            <h2>Add New Habit</h2>
+            <form id="add-habit-form">
+                <div class="form-group">
+                    <label for="habit-name">Habit Name</label>
+                    <input type="text" id="habit-name" name="habit-name" placeholder="e.g. Read 10 Pages, Exercise..." required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Habit</button>
+            </form>
+        </section>
 
-  <!-- Inventory Table -->
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody id="stockTableBody" py-click="handle_click">
-      <!-- Dynamic rows inserted by Python -->
-    </tbody>
-  </table>
+        <!-- Right Side: Habits Overview Section -->
+        <section class="card right-card">
+            <h2>Your Active Habits</h2>
+            
+            <!-- Quick List -->
+            <ul id="habit-list" class="habit-list"></ul>
 
-  <!-- Python Script Execution -->
-  <script type="py" src="app.py"></script>
+            <!-- Table View -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Habit Name</th>
+                            <th>Streak</th>
+                            <th>Last Done</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="habit-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="habittracker.js"></script>
 </body>
 </html>
