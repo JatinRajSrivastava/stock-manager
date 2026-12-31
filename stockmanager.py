@@ -12,6 +12,10 @@ def add_product():
         print("❌ Invalid input! Price must be a number and Quantity must be an integer.")
         return
 
+    if not name or price < 0 or quantity < 0:
+        print("Name is required. Price and quantity cannot be negative.")
+        return
+
     category = input("Category (optional): ").strip() or "General"
     
     product_id = len(stock) + 1

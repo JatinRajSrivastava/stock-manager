@@ -49,91 +49,12 @@
         <th>Actions</th>
       </tr>
     </thead>
-    <tbody id="stockTableBody">
+    <tbody id="stockTableBody" py-click="handle_click">
       <!-- Dynamic rows inserted by Python -->
     </tbody>
   </table>
 
   <!-- Python Script Execution -->
-  <script type="py">
-    from pyscript import document, window
-
-    stock = []
-
-    def add_product(event):
-        name_input = document.querySelector("#productName")
-        price_input = document.querySelector("#productPrice")
-        qty_input = document.querySelector("#productQty")
-
-        name = name_input.value.strip()
-        price_val = price_input.value
-        qty_val = qty_input.value
-
-        if not name or not price_val or not qty_val:
-            return
-
-        product = {
-            "id": len(stock) + 1,
-            "name": name,
-            "price": float(price_val),
-            "quantity": int(qty_val)
-        }
-
-        stock.append(product)
-        render_table()
-
-        # Reset form inputs
-        name_input.value = ""
-        price_input.value = ""
-        qty_input.value = ""
-
-    def update_quantity(product_id, change):
-        for item in stock:
-            if item["id"] == product_id:
-                if item["quantity"] + change < 0:
-                    window.alert("Stock cannot be negative!")
-                    return
-                item["quantity"] += change
-                break
-        render_table()
-
-    def delete_product(product_id):
-        global stock
-        stock = [item for item in stock if item["id"] != product_id]
-        render_table()
-
-    def render_table():
-        table_body = document.querySelector("#stockTableBody")
-        table_body.innerHTML = ""
-
-        if not stock:
-            table_body.innerHTML = '<tr><td colspan="5">No products in stock.</td></tr>'
-            return
-
-        for product in stock:
-            row = document.createElement("tr")
-            
-            # Create cells
-            row.innerHTML = f"""
-                <td>{product['id']}</td>
-                <td>{product['name']}</td>
-                <td>${product['price']:.2f}</td>
-                <td>{product['quantity']}</td>
-                <td>
-                    <button class="action-btn" id="add-{product['id']}">+1</button>
-                    <button class="action-btn" id="sub-{product['id']}">-1</button>
-                    <button class="action-btn" id="del-{product['id']}">Delete</button>
-                </td>
-            """
-            table_body.appendChild(row)
-
-            # Bind Python click events dynamically
-            document.querySelector(f"#add-{product['id']}").onclick = lambda e, p_id=product['id']: update_quantity(p_id, 1)
-            document.querySelector(f"#sub-{product['id']}").onclick = lambda e, p_id=product['id']: update_quantity(p_id, -1)
-            document.querySelector(f"#del-{product['id']}").onclick = lambda e, p_id=product['id']: delete_product(p_id)
-
-    # Initial render on page load
-    render_table()
-  </script>
+  <script type="py" src="app.py"></script>
 </body>
 </html>
